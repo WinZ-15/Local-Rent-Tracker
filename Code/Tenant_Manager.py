@@ -59,18 +59,10 @@ ACCENT_DARK = "#1D4ED8"
 MUTED = "#94A3B8"  # subtle text
 TEXT = "#E2E8F0"  # main text
 BORDER = "#334155"
+DEFAULT_RENT = 4000
 
 
 class TenantManagerGUI:
-
-    def load_settings(self):
-        try:
-            s = pd.read_excel("settings.xlsx")
-            self.settings = s.set_index("Key")["Value"].to_dict()
-        except:
-            self.settings = {"rent": 4000}
-
-        self.monthly_rent = int(self.settings.get("rent", 4000))
 
     def calculate_totals(self, idx):
         row = self.df.loc[idx]
@@ -110,7 +102,7 @@ class TenantManagerGUI:
     def safe_int(self, val, minimum=0):
         try:
             return max(int(val), minimum)
-        except:
+        except Exception:
             return minimum
 
     def start_edit_cell(self, event, tree, record_id, year, month):
@@ -132,9 +124,11 @@ class TenantManagerGUI:
         item_name = values[0]
 
         if not (
-            (item_name in ["Water", "Electricity", "Internet"] and col_index in [1, 2])
-            or (item_name == "Misc" and col_index == 3)
-            or (item_name == "Paid" and col_index == 3)
+            (
+                item_name in ["Water", "Electricity", "Internet/Cleaning"]
+                and col_index in [1, 2, 3]
+            )
+            or (item_name in ["Misc", "Paid", "Rent"] and col_index == 3)
         ):
             return
 
@@ -178,26 +172,24 @@ class TenantManagerGUI:
         def save_edit(event=None):
             try:
                 new_val = entry.get().strip()
-
                 if new_val == "":
                     new_val = "0"
 
                 new_val = self.safe_int(new_val)
                 values[col_index] = new_val
 
-                # ✅ Auto recalc for utilities
                 item_name = values[0]
 
-                if item_name in ["Water", "Electricity", "Internet"]:
-
+                # ✅ Auto recalc for utilities
+                if item_name in ["Water", "Electricity", "Internet/Cleaning"]:
                     units = self.safe_int(values[1])
                     rate = self.safe_int(values[2])
 
-                    # If editing charge directly
-                    if col_index == 3:
+                    if col_index == 3:  # direct charge edit
                         values[1] = 0
                         values[2] = 0
-                    else:
+                        # keep charge as entered
+                    else:  # normal units × rate
                         values[3] = units * rate
 
                 # Update UI
@@ -210,27 +202,40 @@ class TenantManagerGUI:
                     return
 
                 if item_name == "Water":
-                    self.df.at[idx, "Wtr Units"] = self.safe_int(values[1])
-                    self.df.at[idx, "Wtr Rate"] = self.safe_int(values[2])
-
-                    # ✅ ALWAYS recalc from units x rate
-                    self.df.at[idx, "Wtr Chg"] = (
-                        self.df.at[idx, "Wtr Units"] * self.df.at[idx, "Wtr Rate"]
-                    )
+                    if col_index == 3:
+                        self.df.at[idx, "Wtr Units"] = 0
+                        self.df.at[idx, "Wtr Rate"] = 0
+                        self.df.at[idx, "Wtr Chg"] = self.safe_int(values[3])
+                    else:
+                        self.df.at[idx, "Wtr Units"] = self.safe_int(values[1])
+                        self.df.at[idx, "Wtr Rate"] = self.safe_int(values[2])
+                        self.df.at[idx, "Wtr Chg"] = (
+                            self.df.at[idx, "Wtr Units"] * self.df.at[idx, "Wtr Rate"]
+                        )
 
                 elif item_name == "Electricity":
-                    self.df.at[idx, "Elec Units"] = self.safe_int(values[1])
-                    self.df.at[idx, "Elec Rate"] = self.safe_int(values[2])
-                    self.df.at[idx, "Elec Chg"] = (
-                        self.df.at[idx, "Elec Units"] * self.df.at[idx, "Elec Rate"]
-                    )
+                    if col_index == 3:
+                        self.df.at[idx, "Elec Units"] = 0
+                        self.df.at[idx, "Elec Rate"] = 0
+                        self.df.at[idx, "Elec Chg"] = self.safe_int(values[3])
+                    else:
+                        self.df.at[idx, "Elec Units"] = self.safe_int(values[1])
+                        self.df.at[idx, "Elec Rate"] = self.safe_int(values[2])
+                        self.df.at[idx, "Elec Chg"] = (
+                            self.df.at[idx, "Elec Units"] * self.df.at[idx, "Elec Rate"]
+                        )
 
-                elif item_name == "Internet":
-                    self.df.at[idx, "Net Units"] = self.safe_int(values[1])
-                    self.df.at[idx, "Net Rate"] = self.safe_int(values[2])
-                    self.df.at[idx, "Net Chg"] = (
-                        self.df.at[idx, "Net Units"] * self.df.at[idx, "Net Rate"]
-                    )
+                elif item_name == "Internet/Cleaning":
+                    if col_index == 3:
+                        self.df.at[idx, "Net Units"] = 0
+                        self.df.at[idx, "Net Rate"] = 0
+                        self.df.at[idx, "Net Chg"] = self.safe_int(values[3])
+                    else:
+                        self.df.at[idx, "Net Units"] = self.safe_int(values[1])
+                        self.df.at[idx, "Net Rate"] = self.safe_int(values[2])
+                        self.df.at[idx, "Net Chg"] = (
+                            self.df.at[idx, "Net Units"] * self.df.at[idx, "Net Rate"]
+                        )
 
                 elif item_name == "Misc":
                     self.df.at[idx, "Misc"] = self.safe_int(values[3])
@@ -238,13 +243,14 @@ class TenantManagerGUI:
                 elif item_name == "Paid":
                     self.df.at[idx, "Paid"] = self.safe_int(values[3])
 
-                rid = str(self.df.at[idx, "RecordID"])
+                elif item_name == "Rent":
+                    self.df.at[idx, "Rent"] = self.safe_int(values[3])
 
+                rid = str(self.df.at[idx, "RecordID"])
                 base_advance = self.get_base_advance(rid, idx)
                 self.df.at[idx, "Advance"] = base_advance
 
                 total, outstanding, new_advance = self.calculate_totals(idx)
-
                 self.df.at[idx, "Total"] = total
                 self.df.at[idx, "Outstanding"] = outstanding
                 self.df.at[idx, "Advance"] = new_advance
@@ -253,7 +259,7 @@ class TenantManagerGUI:
                 self._last_data_hash[str(record_id)] = None
                 self.refresh_current_frame()
 
-            except:
+            except Exception:
                 entry.destroy()
 
         # Save on Enter
@@ -313,41 +319,6 @@ class TenantManagerGUI:
         entry.bind("<Escape>", on_escape)
         entry.bind("<Tab>", on_tab)
         entry.bind("<Shift-Tab>", on_shift_tab)
-
-    def open_settings(self):
-        dlg = tk.Toplevel(self.root)
-        dlg.title("Settings")
-        dlg.geometry("300x200")
-        dlg.configure(bg="#0F172A")
-
-        tk.Label(dlg, text="Monthly Rent", bg="#0F172A", fg="white").pack(pady=10)
-
-        rent_entry = ttk.Entry(dlg)
-        rent_entry.pack(padx=20)
-        rent_entry.insert(0, str(self.monthly_rent))
-
-        def save():
-            try:
-                new_rent = int(rent_entry.get())
-
-                # ✅ update settings
-                self.settings["rent"] = new_rent
-
-                df = pd.DataFrame(self.settings.items(), columns=["Key", "Value"])
-                df.to_excel("settings.xlsx", index=False)
-
-                # ✅ apply only for FUTURE
-                self.monthly_rent = new_rent
-
-                messagebox.showinfo(
-                    "Saved", "Rent updated ✅\nOnly affects FUTURE records."
-                )
-                dlg.destroy()
-
-            except:
-                messagebox.showerror("Error", "Invalid rent value")
-
-        ttk.Button(dlg, text="Save", command=save).pack(pady=20)
 
     def toggle_select_all(self):
         current = getattr(self, "_last_selected_frame_key", None)
@@ -413,7 +384,7 @@ class TenantManagerGUI:
                 return "#1E3A2F"  # green
             else:
                 return "#111827" if dim else CARD
-        except:
+        except Exception:
             return CARD
 
     def _build_index(self):
@@ -470,7 +441,7 @@ class TenantManagerGUI:
             if self._sync_timer:
                 try:
                     self.root.after_cancel(self._sync_timer)
-                except:
+                except Exception:
                     pass
 
             # ✅ auto return to synced after loading
@@ -479,7 +450,7 @@ class TenantManagerGUI:
                     1200, lambda: self.set_sync_status("✅ Synced", "#22C55E")
                 )
 
-        except:
+        except Exception:
             pass
 
     def remove_month_from_sidebar(self, year, month):
@@ -495,7 +466,7 @@ class TenantManagerGUI:
         try:
             if tree.exists(target_iid):
                 tree.delete(target_iid)
-        except:
+        except Exception:
             pass
 
         # ✅ if no months left → remove year node
@@ -504,7 +475,7 @@ class TenantManagerGUI:
                 children = tree.get_children(parent_iid)
                 if not children:
                     tree.delete(parent_iid)
-        except:
+        except Exception:
             pass
 
     def build_month_ui(self, frame, year, month):
@@ -598,9 +569,19 @@ class TenantManagerGUI:
             add(
                 rid + "_net",
                 (
-                    "Internet",
-                    self.safe_int(row["Net Units"]),
-                    self.safe_int(row["Net Rate"]),
+                    "Internet/Cleaning",
+                    (
+                        "-"
+                        if self.safe_int(row["Net Chg"]) > 0
+                        and self.safe_int(row["Net Units"]) == 0
+                        else self.safe_int(row["Net Units"])
+                    ),
+                    (
+                        "-"
+                        if self.safe_int(row["Net Chg"]) > 0
+                        and self.safe_int(row["Net Units"]) == 0
+                        else self.safe_int(row["Net Rate"])
+                    ),
                     self.safe_int(row["Net Chg"]),
                 ),
             )
@@ -620,7 +601,7 @@ class TenantManagerGUI:
 
             try:
                 advance_val = int(advance_val)
-            except:
+            except Exception:
                 advance_val = 0
 
             add(rid + "_advance", ("Advance (Auto)", "-", "-", advance_val))
@@ -864,7 +845,7 @@ class TenantManagerGUI:
                 y = first_match_frame.winfo_rooty() - self.canvas.winfo_rooty()
                 height = max(1, first_match_frame.master.winfo_height())
                 self.canvas.yview_moveto(max(0, min(1, y / height)))
-            except:
+            except Exception:
                 pass
 
     def edit_full_record_dialog(self, row):
@@ -1018,11 +999,12 @@ class TenantManagerGUI:
         row_field(util, "Electric Units", "Elec Units")
         row_field(util, "Electric Rate", "Elec Rate")
         row_field(util, "Electric Charge", "Elec Chg")
-        row_field(util, "Net Units", "Net Units")
-        row_field(util, "Net Rate", "Net Rate")
-        row_field(util, "Net Charge", "Net Chg")
+        row_field(util, "Internet/Cleaning Units", "Net Units")
+        row_field(util, "Internet/Cleaning Rate", "Net Rate")
+        row_field(util, "Internet/Cleaning Charge", "Net Chg")
 
         finan = section("💰 Financial")
+        row_field(finan, "Rent", "Rent")
         row_field(finan, "Misc", "Misc")
         row_field(finan, "Advance", "Advance")
         row_field(finan, "Balance", "Balance")
@@ -1039,7 +1021,7 @@ class TenantManagerGUI:
 
                 try:
                     val_int = int(val)
-                except:
+                except Exception:
                     val_int = 0
 
                 if val_int > 0:
@@ -1082,7 +1064,7 @@ class TenantManagerGUI:
 
             try:
                 val_int = int(val)
-            except:
+            except Exception:
                 val_int = 0
 
             if val_int > 0:
@@ -1131,7 +1113,7 @@ class TenantManagerGUI:
                     try:
                         val = widgets[f].get().strip()
                         return max(int(val), 0) if val != "" else 0
-                    except:
+                    except Exception:
                         return 0
 
                 def calc(units_f, rate_f, charge_f):
@@ -1151,7 +1133,7 @@ class TenantManagerGUI:
                 net = calc("Net Units", "Net Rate", "Net Chg")
 
                 total = (
-                    self.safe_int(row["Rent"])
+                    get_int("Rent")
                     + wtr
                     + elec
                     + net
@@ -1171,7 +1153,7 @@ class TenantManagerGUI:
                     text=f"Outstanding: {outstanding}",
                     fg="#F87171" if outstanding > 0 else "#22C55E",
                 )
-            except:
+            except Exception:
                 pass
 
         update_preview()
@@ -1197,7 +1179,7 @@ class TenantManagerGUI:
                     else:
                         try:
                             self.df.at[idx, f] = max(int(val or 0), 0)
-                        except:
+                        except Exception:
                             self.df.at[idx, f] = 0  # ✅ safe fallback
 
                 # ✅ FORCE numeric safety (this fixes crash)
@@ -1214,7 +1196,7 @@ class TenantManagerGUI:
                 ]:
                     try:
                         self.df.at[idx, col] = int(self.df.at[idx, col])
-                    except:
+                    except Exception:
                         self.df.at[idx, col] = 0
 
                 self.df.at[idx, "Notes"] = notes_box.get("1.0", tk.END).strip()
@@ -1368,7 +1350,7 @@ class TenantManagerGUI:
         for child in frame.winfo_children():
             try:
                 child.config(bg=color)
-            except:
+            except Exception:
                 pass
 
     def schedule_save(self):
@@ -1383,7 +1365,6 @@ class TenantManagerGUI:
         self._pending_navigation = None
         self._is_rebuilding_ui = False
         self._sync_timer = None
-        self.load_settings()
         self.selected_ids = set()
         self.root = root
         self.filename = filename
@@ -1395,7 +1376,28 @@ class TenantManagerGUI:
         self._ui_map = {}
         self._frame_map = {}
 
+        # Tenant search with placeholder
         self.tenant_search_var = tk.StringVar()
+        search_entry = ttk.Entry(
+            self.show_all_window, textvariable=self.tenant_search_var
+        )
+        search_entry.pack(padx=10, pady=5)
+
+        def clear_placeholder(event):
+            if self.tenant_search_var.get() == "search tenant...":
+                self.tenant_search_var.set("")
+
+        def restore_placeholder(event):
+            if self.tenant_search_var.get().strip() == "":
+                self.tenant_search_var.set("search tenant...")
+
+        search_entry.bind("<FocusIn>", clear_placeholder)
+        search_entry.bind("<FocusOut>", restore_placeholder)
+
+        # Keep your existing search logic
+        self.tenant_search_var.trace_add("write", self._on_tenant_search)
+
+        # Date search stays the same
         self.date_search_var = tk.StringVar()
 
         self.date_search_var.trace_add("write", self._on_date_search)
@@ -1718,7 +1720,7 @@ class TenantManagerGUI:
                             for s in sheets[:-20]:
                                 try:
                                     del writer.book[s]
-                                except:
+                                except Exception:
                                     pass
 
                         self.df.to_excel(writer, sheet_name=sheet_name, index=False)
@@ -1801,7 +1803,7 @@ class TenantManagerGUI:
             wtr_chg = wtr_units * wtr_rate
             elec_chg = elec_units * elec_rate
             net_chg = net_units * net_rate
-            rent = self.monthly_rent
+            rent = DEFAULT_RENT
             total = rent + wtr_chg + net_chg + misc + balance + elec_chg
 
             advance = 0  # initial base advance
@@ -1922,7 +1924,7 @@ class TenantManagerGUI:
         if ui:
             try:
                 ui["frame"].destroy()
-            except:
+            except Exception:
                 pass
             self._ui_map.pop(rid, None)
             self._last_data_hash.pop(rid, None)
@@ -1935,7 +1937,7 @@ class TenantManagerGUI:
             lbl = summary_map.get((year, month))
             if lbl:
                 lbl.config(text=f"Total Collected: {total_paid}")
-        except:
+        except Exception:
             pass
 
         if remaining.empty:
@@ -1948,7 +1950,7 @@ class TenantManagerGUI:
             if frame:
                 try:
                     frame.destroy()
-                except:
+                except Exception:
                     pass
                 self._frame_map.pop(key, None)
 
@@ -2015,10 +2017,6 @@ class TenantManagerGUI:
         topbar = tk.Frame(content_frame, bg=BG)
         topbar.grid(row=0, column=0, sticky="ew", pady=(8, 6))
 
-        ttk.Button(topbar, text="⚙ Settings", command=self.open_settings).pack(
-            side="right", padx=6
-        )
-
         ttk.Button(
             topbar,
             text="Detailed Print Selected",
@@ -2057,22 +2055,6 @@ class TenantManagerGUI:
             topbar, textvariable=self.tenant_search_var, width=30
         )
         self.global_search_entry.pack(side="left", padx=(0, 10))
-
-        self.global_search_entry.insert(0, "Search tenant...")
-        self.global_search_entry.config(foreground="gray")
-
-        def clear_placeholder(event):
-            if self.global_search_entry.get() == "Search tenant...":
-                self.global_search_entry.delete(0, tk.END)
-                self.global_search_entry.config(foreground="white")
-
-        def restore_placeholder(event):
-            if not self.global_search_entry.get():
-                self.global_search_entry.insert(0, "Search tenant...")
-                self.global_search_entry.config(foreground="gray")
-
-        self.global_search_entry.bind("<FocusIn>", clear_placeholder)
-        self.global_search_entry.bind("<FocusOut>", restore_placeholder)
 
         def update_scroll_region(event=None):
             canvas.update_idletasks()
@@ -2114,7 +2096,10 @@ class TenantManagerGUI:
         canvas.bind("<Leave>", lambda e: canvas.unbind_all("<MouseWheel>"))
 
         ttk.Label(
-            sidebar_frame, text="Navigate Year → Month", font=("Segoe UI", 11, "bold")
+            sidebar_frame,
+            text="Navigate Year → Month",
+            font=("Segoe UI", 11, "bold"),
+            foreground="red",
         ).pack(anchor="w", padx=12, pady=(12, 6))
 
         # Date search (Year/Month)
@@ -2274,7 +2259,7 @@ class TenantManagerGUI:
         if self.show_all_window and tk.Toplevel.winfo_exists(self.show_all_window):
             try:
                 self.show_all_window.destroy()
-            except:
+            except Exception:
                 pass
 
         self.root.after(50, self.show_all)
@@ -2349,9 +2334,19 @@ class TenantManagerGUI:
                 tree.item(
                     rid + "_net",
                     values=(
-                        "Internet",
-                        self.safe_int(row["Net Units"]),
-                        self.safe_int(row["Net Rate"]),
+                        "Internet/Cleaning",
+                        (
+                            "-"
+                            if self.safe_int(row["Net Chg"]) > 0
+                            and self.safe_int(row["Net Units"]) == 0
+                            else self.safe_int(row["Net Units"])
+                        ),
+                        (
+                            "-"
+                            if self.safe_int(row["Net Chg"]) > 0
+                            and self.safe_int(row["Net Units"]) == 0
+                            else self.safe_int(row["Net Rate"])
+                        ),
                         self.safe_int(row["Net Chg"]),
                     ),
                 )
@@ -2556,8 +2551,27 @@ class TenantManagerGUI:
         add_field(util, "Water Rate", "Wtr Rate")
         add_field(util, "Electric Units", "Elec Units")
         add_field(util, "Electric Rate", "Elec Rate")
-        add_field(util, "Net Units", "Net Units")
-        add_field(util, "Net Rate", "Net Rate")
+        add_field(util, "Internet/Cleaning Units", "Net Units")
+        add_field(util, "Internet/Cleaning Rate", "Net Rate")
+        add_field(util, "Internet/Cleaning Charge", "Net Chg")
+
+        def update_net_mode(event=None):
+            charge = self.safe_int(widgets["Net Chg"].get())
+            units = widgets["Net Units"]
+            rate = widgets["Net Rate"]
+
+            if charge > 0:
+                units.delete(0, tk.END)
+                rate.delete(0, tk.END)
+                units.insert(0, "0")
+                rate.insert(0, "0")
+                units.config(state="disabled")
+                rate.config(state="disabled")
+            else:
+                units.config(state="normal")
+                rate.config(state="normal")
+
+        widgets["Net Chg"].bind("<KeyRelease>", update_net_mode)
 
         # 💰 Financial
         fin = section("💰 Financial")
@@ -2583,6 +2597,13 @@ class TenantManagerGUI:
                 elec_rate = self.safe_int(widgets["Elec Rate"].get() or 0)
                 net_units = self.safe_int(widgets["Net Units"].get() or 0)
                 net_rate = self.safe_int(widgets["Net Rate"].get() or 0)
+                net_chg = self.safe_int(widgets["Net Chg"].get() or 0)
+
+                if net_chg > 0:
+                    net_units = 0
+                    net_rate = 0
+                else:
+                    net_chg = net_units * net_rate
 
                 misc = self.safe_int(widgets["Misc"].get() or 0)
                 balance = self.safe_int(widgets["Balance"].get() or 0)
@@ -2606,9 +2627,8 @@ class TenantManagerGUI:
                 date = current_nepali_date_str()
 
                 wtr_chg = wtr_units * wtr_rate
-                net_chg = net_units * net_rate
                 elec_chg = elec_units * elec_rate
-                rent = self.monthly_rent
+                rent = DEFAULT_RENT
 
                 total = rent + wtr_chg + net_chg + elec_chg + misc + balance
 
@@ -2869,7 +2889,7 @@ class TenantManagerGUI:
                 # ✅ KEEP PREVIOUS BALANCE
                 "Balance": carry_balance,
                 "Advance": new_advance,
-                "Rent": self.monthly_rent,
+                "Rent": self.safe_int(fresh.get("Rent", DEFAULT_RENT)),
                 # ✅ RESET PAYMENT
                 "Paid": 0,
                 "Notes": fresh.get("Notes", ""),
@@ -3021,7 +3041,6 @@ class TenantManagerGUI:
             target_year = int(result["year"])
             target_month = result["month"]
             date = current_nepali_date_str()
-            rent = self.monthly_rent
 
             new_records = []
             for _, r in source_rows.iterrows():
@@ -3030,6 +3049,7 @@ class TenantManagerGUI:
                 if fresh_rows.empty:
                     continue
                 fresh = fresh_rows.iloc[-1]
+                rent = self.safe_int(fresh.get("Rent", DEFAULT_RENT))
 
                 prev_outstanding = self.safe_int(fresh["Outstanding"])
                 prev_advance = self.safe_int(fresh.get("Advance", 0))
@@ -3171,10 +3191,13 @@ class TenantManagerGUI:
 
             bill_html = f"""
             <div class="bill">
-              <div>{row['Name']} | Rm {row['Room']} | Blk {row['Block']} | {datetime.now().strftime("%Y-%m-%d %I:%M %p")}</div>
+              <div>{row['Name']} | Rm {row['Room']} | Blk {row['Block']} |{datetime.now().strftime("%B %d %Y")}</div>
                 <div class="total">
                     Misc+Other: {self.safe_int(row['Misc']) + self.safe_int(row['Elec Chg']) + self.safe_int(row['Wtr Chg']) + self.safe_int(row['Net Chg'])}
                     | Total: {self.safe_int(row['Total'])}
+                </div>
+                <div class="notes">
+                    <div class="note-text">Notes: {row.get('Notes', '(No notes)')}</div>
                 </div>
             </div>"""
 
@@ -3220,6 +3243,18 @@ class TenantManagerGUI:
                         margin-bottom: 14px;   /* ✅ adds space between rows */
                         padding-bottom: 6px;
 
+                    }}
+
+                    .notes {{
+                        margin-top: 10px;
+                        padding: 6px;
+                        border-top: 1px solid #ccc;
+                        font-size: 10px;
+                        color: #444;
+                    }}
+                    .note-text {{
+                        font-style: italic;
+                        color: #555;
                     }}
 
                     .total {{
@@ -3279,7 +3314,7 @@ class TenantManagerGUI:
 
             <div class="bill-header">
                 <div class="meta">
-                    <div><strong>Date:</strong> {datetime.now().strftime("%Y-%m-%d %I:%M %p")}</div>
+                    <div><strong>Date:</strong> {datetime.now().strftime("%B %d %Y")}</div>
                 </div>
             </div>
 
@@ -3301,7 +3336,7 @@ class TenantManagerGUI:
                 <tr><td>Rent</td><td class="center">-</td><td class="center">-</td><td class="right">{self.safe_int(row['Rent'])}</td></tr>
                 <tr><td>Water</td><td class="center">{self.safe_int(row['Wtr Units'])}</td><td class="center">{self.safe_int(row['Wtr Rate'])}</td><td class="right">{self.safe_int(row['Wtr Chg'])}</td></tr>
                 <tr><td>Electricity</td><td class="center">{self.safe_int(row['Elec Units'])}</td><td class="center">{self.safe_int(row['Elec Rate'])}</td><td class="right">{self.safe_int(row['Elec Chg'])}</td></tr>
-                <tr><td>Internet</td><td class="center">{self.safe_int(row['Net Units'])}</td><td class="center">{self.safe_int(row['Net Rate'])}</td><td class="right">{self.safe_int(row['Net Chg'])}</td></tr>
+                <tr><td>Internet | Cleaning</td><td class="center">{self.safe_int(row['Net Units'])}</td><td class="center">{self.safe_int(row['Net Rate'])}</td><td class="right">{self.safe_int(row['Net Chg'])}</td></tr>
                 <tr><td>Misc</td><td class="center">-</td><td class="center">-</td><td class="right">{self.safe_int(row['Misc'])}</td></tr>
                 <tr><td>Old Balance</td><td class="center">-</td><td class="center">-</td><td class="right">{self.safe_int(row['Balance'])}</td></tr>
 
@@ -3319,6 +3354,9 @@ class TenantManagerGUI:
                 <div><span>Advance</span><span>{self.safe_int(row['Advance'])}</span></div>
             </div>
 
+            <div class="notes">
+                <div class="note-text"><strong>Notes:</strong> {row.get('Notes', '')}</div>
+            </div>
             </div>
             """
 
@@ -3411,7 +3449,18 @@ class TenantManagerGUI:
                         justify-content: space-between;
                         font-size: 11px;
                     }}
-                    
+                    .notes {{
+                        margin-top: 10px;
+                        padding: 6px;
+                        border-top: 1px solid #ccc;
+                        font-size: 10px;
+                        color: #444;
+                    }}
+                    .note-text {{
+                        font-style: italic;
+                        color: #555;
+                    }}
+                                        
                     @page {{
                         size: A4;
                         margin: 10mm;
