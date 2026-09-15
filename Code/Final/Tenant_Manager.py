@@ -132,7 +132,8 @@ class TenantManagerGUI:
 
         if not (
             (
-                item_name in [
+                item_name
+                in [
                     "Water",
                     "Electricity",
                     "Internet/Cleaning",
@@ -300,9 +301,7 @@ class TenantManagerGUI:
                         values=("Advance (Auto)", "-", "-", new_advance),
                     )
                     ui["total_label"].config(text=f"Tenant Total: {total}")
-                    self.set_frame_color(
-                        ui["frame"], self.get_row_color(current_row)
-                    )
+                    self.set_frame_color(ui["frame"], self.get_row_color(current_row))
                     status_text, status_color = self.get_status_text_color(current_row)
                     ui["status_label"].config(
                         text=status_text,

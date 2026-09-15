@@ -1,0 +1,577 @@
+[
+    {
+        "label": "tkinter",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "ttk",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "messagebox",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "ttk",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "messagebox",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "filedialog",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "ttk",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "messagebox",
+        "importPath": "tkinter",
+        "description": "tkinter",
+        "isExtraImport": true,
+        "detail": "tkinter",
+        "documentation": {}
+    },
+    {
+        "label": "tkinter.simpledialog",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tkinter.simpledialog",
+        "description": "tkinter.simpledialog",
+        "detail": "tkinter.simpledialog",
+        "documentation": {}
+    },
+    {
+        "label": "tkinter.font",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tkinter.font",
+        "description": "tkinter.font",
+        "detail": "tkinter.font",
+        "documentation": {}
+    },
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "datetime",
+        "importPath": "datetime",
+        "description": "datetime",
+        "isExtraImport": true,
+        "detail": "datetime",
+        "documentation": {}
+    },
+    {
+        "label": "os",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "os",
+        "description": "os",
+        "detail": "os",
+        "documentation": {}
+    },
+    {
+        "label": "tempfile",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "tempfile",
+        "description": "tempfile",
+        "detail": "tempfile",
+        "documentation": {}
+    },
+    {
+        "label": "webbrowser",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "webbrowser",
+        "description": "webbrowser",
+        "detail": "webbrowser",
+        "documentation": {}
+    },
+    {
+        "label": "uuid",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "uuid",
+        "description": "uuid",
+        "detail": "uuid",
+        "documentation": {}
+    },
+    {
+        "label": "TenantManagerGUI",
+        "kind": 6,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "class TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])\n            + self.safe_int(row[\"Balance\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_year",
+        "kind": 2,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "def current_nepali_year():\n    \"\"\"\n    Auto Nepali year based on Baisakh (mid-April).\n    Rule:\n    - Before April 14 → AD + 56\n    - On/After April 14 → AD + 57\n    \"\"\"\n    today = datetime.now()\n    ad_year = today.year\n    # Baisakh approx: April 14",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_date_str",
+        "kind": 2,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "def current_nepali_date_str():\n    \"\"\"\n    Auto Nepali date (YYYY-MM-DD approx).\n    Day/month are placeholders but year is correct.\n    \"\"\"\n    return f\"{current_nepali_year()}-01-01\"\n# Nepali month names (transliterated)\nNEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "NEPALI_MONTHS",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "NEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",\n    \"Ashadh\",\n    \"Shrawan\",\n    \"Bhadra\",\n    \"Ashwin\",\n    \"Kartik\",\n    \"Mangsir\",\n    \"Poush\",",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BG",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "BG = \"#0F172A\"  # main background\nCARD = \"#1E293B\"  # card background\nACCENT = \"#3B82F6\"  # primary blue\nACCENT_DARK = \"#1D4ED8\"\nMUTED = \"#94A3B8\"  # subtle text\nTEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "CARD",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "CARD = \"#1E293B\"  # card background\nACCENT = \"#3B82F6\"  # primary blue\nACCENT_DARK = \"#1D4ED8\"\nMUTED = \"#94A3B8\"  # subtle text\nTEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "ACCENT = \"#3B82F6\"  # primary blue\nACCENT_DARK = \"#1D4ED8\"\nMUTED = \"#94A3B8\"  # subtle text\nTEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT_DARK",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "ACCENT_DARK = \"#1D4ED8\"\nMUTED = \"#94A3B8\"  # subtle text\nTEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "MUTED",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "MUTED = \"#94A3B8\"  # subtle text\nTEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "TEXT",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "TEXT = \"#E2E8F0\"  # main text\nBORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BORDER",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "BORDER = \"#334155\"\nDEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_RENT",
+        "kind": 5,
+        "importPath": "Code.Base.Tenant_Manager",
+        "description": "Code.Base.Tenant_Manager",
+        "peekOfCode": "DEFAULT_RENT = 4000\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])",
+        "detail": "Code.Base.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "TenantManagerGUI",
+        "kind": 6,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "class TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])\n            + self.safe_int(row[\"Balance\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_year",
+        "kind": 2,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "def current_nepali_year():\n    \"\"\"\n    Auto Nepali year based on Baisakh (mid-April).\n    Rule:\n    - Before April 14 → AD + 56\n    - On/After April 14 → AD + 57\n    \"\"\"\n    today = datetime.now()\n    ad_year = today.year\n    # Baisakh approx: April 14",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_date_str",
+        "kind": 2,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "def current_nepali_date_str():\n    \"\"\"\n    Auto Nepali date (YYYY-MM-DD approx).\n    Day/month are placeholders but year is correct.\n    \"\"\"\n    return f\"{current_nepali_year()}-01-01\"\n# Nepali month names (transliterated)\nNEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "NEPALI_MONTHS",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "NEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",\n    \"Ashadh\",\n    \"Shrawan\",\n    \"Bhadra\",\n    \"Ashwin\",\n    \"Kartik\",\n    \"Mangsir\",\n    \"Poush\",",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BG",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "BG = \"#0B1220\"\nCARD = \"#162235\"\nACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "CARD",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "CARD = \"#162235\"\nACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "ACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT_DARK",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "ACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "MUTED",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "MUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "TEXT",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "TEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BORDER",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "BORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_RENT",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "DEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SIDEBAR",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "SIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SURFACE",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "SURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SUCCESS",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "SUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "WARNING",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "WARNING = \"#FBBF24\"\nADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ADVANCE_CARD",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "ADVANCE_CARD = \"#163B38\"\nPAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "PAID_CARD",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "PAID_CARD = \"#183B63\"\nOUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "OUTSTANDING_CARD",
+        "kind": 5,
+        "importPath": "Code.Final.Tenant_Manager",
+        "description": "Code.Final.Tenant_Manager",
+        "peekOfCode": "OUTSTANDING_CARD = \"#3A2028\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])",
+        "detail": "Code.Final.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "TenantManagerGUI",
+        "kind": 6,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "class TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])\n            + self.safe_int(row[\"Balance\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_year",
+        "kind": 2,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "def current_nepali_year():\n    \"\"\"\n    Auto Nepali year based on Baisakh (mid-April).\n    Rule:\n    - Before April 14 → AD + 56\n    - On/After April 14 → AD + 57\n    \"\"\"\n    today = datetime.now()\n    ad_year = today.year\n    # Baisakh approx: April 14",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "current_nepali_date_str",
+        "kind": 2,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "def current_nepali_date_str():\n    \"\"\"\n    Auto Nepali date (YYYY-MM-DD approx).\n    Day/month are placeholders but year is correct.\n    \"\"\"\n    return f\"{current_nepali_year()}-01-01\"\n# Nepali month names (transliterated)\nNEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "NEPALI_MONTHS",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "NEPALI_MONTHS = [\n    \"Baisakh\",\n    \"Jestha\",\n    \"Ashadh\",\n    \"Shrawan\",\n    \"Bhadra\",\n    \"Ashwin\",\n    \"Kartik\",\n    \"Mangsir\",\n    \"Poush\",",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BG",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "BG = \"#0B1220\"\nCARD = \"#162235\"\nACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "CARD",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "CARD = \"#162235\"\nACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "ACCENT = \"#14B8A6\"\nACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "ACCENT_DARK",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "ACCENT_DARK = \"#0F766E\"\nMUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "MUTED",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "MUTED = \"#94A3B8\"\nTEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "TEXT",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "TEXT = \"#E5EEF7\"\nBORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "BORDER",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "BORDER = \"#2A3B52\"\nDEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "DEFAULT_RENT",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "DEFAULT_RENT = 4000\nSIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SIDEBAR",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "SIDEBAR = \"#0F1A2B\"\nSURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SURFACE",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "SURFACE = \"#20324A\"\nSUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "SUCCESS",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "SUCCESS = \"#34D399\"\nWARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    },
+    {
+        "label": "WARNING",
+        "kind": 5,
+        "importPath": "Code.Ui upgraded Code.Tenant_Manager",
+        "description": "Code.Ui upgraded Code.Tenant_Manager",
+        "peekOfCode": "WARNING = \"#FBBF24\"\nclass TenantManagerGUI:\n    def calculate_totals(self, idx):\n        row = self.df.loc[idx]\n        total = (\n            self.safe_int(row[\"Rent\"])\n            + self.safe_int(row[\"Wtr Chg\"])\n            + self.safe_int(row[\"Elec Chg\"])\n            + self.safe_int(row[\"Net Chg\"])\n            + self.safe_int(row[\"Misc\"])",
+        "detail": "Code.Ui upgraded Code.Tenant_Manager",
+        "documentation": {}
+    }
+]
